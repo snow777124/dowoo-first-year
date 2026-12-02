@@ -3,32 +3,41 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DOWOO'S FIRST YEAR</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f8f6ee;color:#373b31;font-family:'Noto Sans KR',sans-serif;line-height:1.8}
-.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px 20px;background:#f1eddf}
-.eyebrow{font-size:11px;letter-spacing:3px;color:#78866b}
-h1{font-family:'DM Serif Display',serif;font-size:clamp(42px,12vw,68px);font-weight:400;line-height:1.1;margin:25px 0 12px}
-.tagline{font-family:'DM Serif Display',serif;font-size:14px;letter-spacing:1px;color:#78866b}
-.date{font-size:12px;letter-spacing:2px;margin-top:28px}
-.scroll{margin-top:70px;font-size:11px;letter-spacing:2px;color:#78866b}
-section{padding:75px 22px;max-width:760px;margin:auto}
-.section-label{text-align:center;font-size:10px;letter-spacing:3px;color:#899477}
-h2{text-align:center;font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;margin:12px 0 24px}
-.intro{text-align:center;font-size:14px;color:#777;margin:0 auto 35px;word-break:keep-all}
-.photo{background:#e9e6d9;border:1px solid #e2dece;min-height:220px;display:flex;align-items:center;justify-content:center;color:#92917f;font-size:12px;letter-spacing:1px;margin:25px 0}
-.note{background:#efeddf;padding:24px;text-align:center;font-size:14px;word-break:keep-all}
-.timeline{border-left:1px solid #c9cbb8;margin:40px 0 0 12px;padding-left:24px}
-.month{position:relative;padding:0 0 35px}
-.month:before{content:"";position:absolute;left:-30px;top:8px;width:10px;height:10px;border-radius:50%;background:#a5ad8d}
-.month h3{font-family:'DM Serif Display',serif;font-size:23px;font-weight:400;margin:0}
-.month p{font-size:13px;color:#777;margin:5px 0 0}
-.message{font-size:14px;text-align:center;word-break:keep-all}
-.footer{text-align:center;padding:55px 20px;background:#eeebdf;font-size:12px;color:#777}
-button{background:#78866b;color:white;border:0;border-radius:30px;padding:12px 24px;font:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f8f6ee;color:#373b31;font-family:'Noto Sans KR',sans-serif;font-weight:300}
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px}
+.eyebrow,.section-label{font-size:11px;letter-spacing:4px;color:#78866b}
+h1,.serif{font-family:'DM Serif Display',serif;font-weight:400}
+h1{font-size:clamp(43px,11vw,68px);line-height:1.12;margin:55px 0 25px}
+.tagline{font-family:'DM Serif Display',serif;color:#78866b;font-size:17px}
+.date{letter-spacing:3px;margin-top:55px;font-size:14px}
+.scroll{margin-top:100px;color:#78866b;font-size:11px;letter-spacing:3px}
+section{padding:75px 22px;max-width:850px;margin:auto}
+.section-label{text-align:center;margin-bottom:18px}
+h2{text-align:center;font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;margin:0 0 18px}
+.intro{text-align:center;font-size:14px;line-height:2;color:#777;margin:0 auto 35px}
+.timeline{position:relative}
+.month{padding:35px 0;border-bottom:1px solid #e5e0d3}
+.month-head{text-align:center;margin-bottom:22px}
+.month-number{font-family:'DM Serif Display',serif;font-size:35px;color:#78866b}
+.month-subtitle{font-size:13px;color:#777;margin-top:7px;line-height:1.8}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;background:#eee9dc;cursor:zoom-in}
+.photo-placeholder{grid-column:1/-1;border:1px dashed #c9c5b6;padding:30px 15px;text-align:center;color:#898878;font-size:13px;line-height:2}
+.note{font-size:13px;line-height:2;text-align:center;color:#65685d;margin:20px auto 0;max-width:600px}
+.letter{text-align:center;line-height:2.2;font-size:14px}
+footer{text-align:center;padding:55px 20px 75px;color:#78866b;font-size:11px;letter-spacing:2px;line-height:2}
+.music{position:fixed;right:16px;bottom:18px;border:0;border-radius:30px;background:#78866b;color:white;padding:12px 17px;font-size:12px;z-index:5}
+.lightbox{display:none;position:fixed;inset:0;background:#151515ee;z-index:10;align-items:center;justify-content:center;padding:20px}
+.lightbox.show{display:flex}
+.lightbox img{max-width:100%;max-height:85vh;object-fit:contain}
+.close{position:absolute;right:20px;top:20px;color:white;font-size:28px;background:none;border:0}
+@media(min-width:600px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.photo-placeholder{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -42,42 +51,16 @@ button{background:#78866b;color:white;border:0;border-radius:30px;padding:12px 2
 </header>
 
 <section>
-  <div class="section-label">THE BEGINNING</div>
-  <h2>처음 만난 날</h2>
-  <p class="intro">2025년 12월 4일,<br>우리에게 아주 작은 기적이 찾아왔다.</p>
-  <div class="photo">첫 만남 사진을 넣을 자리</div>
-  <div class="note">
-    <strong>2025.12.04 · 15:44</strong><br>
-    3.3kg · 52cm<br>
-    우리의 소중한 아들, 도우
-  </div>
-</section>
-
-<section>
-  <div class="section-label">GROWING WITH LOVE</div>
+  <div class="section-label">OUR LITTLE JOURNEY</div>
   <h2>사랑으로 자란 365일</h2>
-  <p class="intro">하루하루 조금씩 자라며<br>우리의 세상을 가득 채운 시간.</p>
-
-  <div class="timeline">
-    <div class="month"><h3>01 MONTH</h3><p>처음 만난 세상, 모든 것이 새로웠던 날들</p></div>
-    <div class="month"><h3>02 MONTHS</h3><p>눈을 맞추고, 조금씩 웃기 시작한 시간</p></div>
-    <div class="month"><h3>03 MONTHS</h3><p>엄마 아빠의 목소리에 반응하던 날들</p></div>
-    <div class="month"><h3>04 MONTHS</h3><p>뒤집기와 새로운 움직임의 시작</p></div>
-    <div class="month"><h3>05 MONTHS</h3><p>세상을 바라보는 눈이 더 호기심으로 가득해지고</p></div>
-    <div class="month"><h3>06 MONTHS</h3><p>처음 맛보는 음식과 새로운 경험</p></div>
-    <div class="month"><h3>07 MONTHS</h3><p>조금 더 활발해진 우리의 작은 탐험가</p></div>
-    <div class="month"><h3>08 MONTHS</h3><p>기고, 움직이고, 세상을 알아가던 시간</p></div>
-    <div class="month"><h3>09 MONTHS</h3><p>매일 새로운 모습을 보여주던 날들</p></div>
-    <div class="month"><h3>10 MONTHS</h3><p>박수도 치고, 잡고 일어서며 자란 시간</p></div>
-    <div class="month"><h3>11 MONTHS</h3><p>첫돌을 향해 한 걸음 더 가까이</p></div>
-    <div class="month"><h3>12 MONTHS</h3><p>어느덧 첫 번째 생일을 맞이한 도우</p></div>
-  </div>
+  <p class="intro">처음 만난 날부터 첫 번째 생일까지,<br>도우의 작은 순간들을 모았다.</p>
+  <div class="timeline" id="timeline"></div>
 </section>
 
 <section>
   <div class="section-label">A LETTER FOR DOWOO</div>
   <h2>우리에게 와줘서 고마워</h2>
-  <p class="message">
+  <p class="letter">
     도우야, 너를 만나고 우리의 하루는<br>
     이전과는 전혀 다른 세상이 되었어.<br><br>
     작은 손짓 하나, 웃음 한 번에도<br>
@@ -88,21 +71,125 @@ button{background:#78866b;color:white;border:0;border-radius:30px;padding:12px 2
   </p>
 </section>
 
-<section>
-  <div class="section-label">FAMILY GUESTBOOK</div>
-  <h2>Love for Dowoo ♡</h2>
-  <p class="intro">도우에게 전하고 싶은 사랑을 남겨주세요.</p>
-  <div class="note">
-    가족들의 축하 메시지를 남기는 공간은<br>
-    다음 단계에서 연결할 예정이에요.
-  </div>
-</section>
-
-<footer class="footer">
+<footer>
   DOWOO CHOI<br>
-  A LITTLE WONDER · IN THE FIRST SNOW<br><br>
+  A LITTLE WONDER · IN THE FIRST SNOW<br>
   WITH LOVE, ALWAYS ♡
 </footer>
 
+<button class="music" id="musicButton">♫ 음악 재생</button>
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="closeLightbox">×</button>
+  <img id="largePhoto" alt="도우의 성장 사진">
+</div>
+
+<script>
+const months = [
+ ["처음 만난 날","세상에 처음 인사를 건넨 날"],
+ ["작은 세상","엄마 아빠의 품에서 자라던 시간"],
+ ["조금씩 익숙해진 하루","세상을 바라보는 눈이 커졌다"],
+ ["웃음이 많아진 날","하루하루 새로운 표정을 보여줬다"],
+ ["호기심 가득","주변의 모든 것이 신기했던 시절"],
+ ["반짝이는 순간","조금 더 많은 것을 경험했다"],
+ ["나만의 방식으로","몸도 마음도 쑥쑥 자라는 중"],
+ ["매일매일 새로운 발견","움직이는 즐거움을 알아갔다"],
+ ["한 뼘 더 성장","좋아하는 것도 하나둘 생겼다"],
+ ["함께하는 즐거움","가족과 보내는 시간이 더 풍성해졌다"],
+ ["꼬마 탐험가","궁금한 세상을 향해 한 걸음씩"],
+ ["첫돌을 향해","아기에서 꼬마로 자라는 중"],
+ ["너의 첫 번째 생일","우리에게 와줘서 고마워"]
+];
+
+const timeline=document.getElementById('timeline');
+
+months.forEach((item,index)=>{
+ const number=String(index).padStart(2,'0');
+ const month=document.createElement('article');
+ month.className='month';
+ const head=document.createElement('div');
+ head.className='month-head';
+ const title=document.createElement('div');
+ title.className='month-number';
+ title.textContent=index===0?'BIRTH':String(index)+' MONTH';
+ const subtitle=document.createElement('div');
+ subtitle.className='month-subtitle';
+ subtitle.textContent=item[0]+' · '+item[1];
+ head.append(title,subtitle);
+
+ const gallery=document.createElement('div');
+ gallery.className='gallery';
+ const placeholder=document.createElement('div');
+ placeholder.className='photo-placeholder';
+ placeholder.textContent='이곳에 도우의 '+index+'개월 사진을 넣을 예정이에요 ♡';
+ gallery.appendChild(placeholder);
+
+ let loaded=0;
+ let finished=0;
+ const total=5;
+
+ for(let i=1;i<=total;i++){
+  const img=document.createElement('img');
+  img.className='photo';
+  img.alt='도우 '+index+'개월 사진 '+i;
+  img.loading='lazy';
+  img.src='images/month-'+number+'-'+String(i).padStart(2,'0')+'.jpg';
+  img.style.display='none';
+  img.onload=()=>{
+   loaded++;
+   img.style.display='block';
+   placeholder.style.display='none';
+  };
+  img.onerror=()=>{
+   img.remove();
+   finished++;
+   if(finished===total&&loaded===0)placeholder.style.display='block';
+  };
+  gallery.appendChild(img);
+ }
+ month.append(head,gallery);
+ timeline.appendChild(month);
+});
+
+const lightbox=document.getElementById('lightbox');
+const largePhoto=document.getElementById('largePhoto');
+
+timeline.addEventListener('click',event=>{
+ if(event.target.classList.contains('photo')){
+  largePhoto.src=event.target.src;
+  lightbox.classList.add('show');
+ }
+});
+
+document.getElementById('closeLightbox').onclick=()=>{
+ lightbox.classList.remove('show');
+ largePhoto.src='';
+};
+
+lightbox.addEventListener('click',event=>{
+ if(event.target===lightbox){
+  lightbox.classList.remove('show');
+  largePhoto.src='';
+ }
+});
+
+const music=document.getElementById('bgMusic');
+const musicButton=document.getElementById('musicButton');
+
+musicButton.addEventListener('click',async()=>{
+ if(music.paused){
+  try{
+   await music.play();
+   musicButton.textContent='♫ 음악 끄기';
+  }catch(error){
+   alert('아직 음악 파일이 등록되지 않았어요. 나중에 music.mp3를 추가해 주세요.');
+  }
+ }else{
+  music.pause();
+  musicButton.textContent='♫ 음악 재생';
+ }
+});
+</script>
 </body>
 </html>
