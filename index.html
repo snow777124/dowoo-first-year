@@ -115,7 +115,7 @@ months.forEach((item,index)=>{
  title.textContent=index===0?'BIRTH':String(index)+' MONTH';
  const subtitle=document.createElement('div');
  subtitle.className='month-subtitle';
- subtitle.textContent=item[0]+' · '+item[1];
+ subtitle.innerHTML=item[0]+'<br>'+item[1].replaceAll('. ', '.<br>');
  head.append(title,subtitle);
 
  const gallery=document.createElement('div');
