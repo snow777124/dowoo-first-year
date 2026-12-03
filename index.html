@@ -382,7 +382,13 @@ guestForm.addEventListener('submit', async (event) => {
     submitButton.disabled = true;
     submitButton.textContent = '등록 중...';
 
-    await guestRequest({ relation, name, message, pin });
+    await guestRequest({
+  action: "create",
+  relation,
+  name,
+  message,
+  pin
+});
 
     alert('축하 메시지가 등록되었어요! ❤️');
     guestForm.reset();
