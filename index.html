@@ -313,14 +313,14 @@ async function loadGuestbook() {
       editButton.textContent = '수정';
       editButton.style.marginRight = '8px';
       editButton.style.cssText += `
-  background:#f2e8c9;
-  color:#6b6048;
-  border:0;
-  border-radius:20px;
-  padding:9px 17px;
-  font-size:13px;
-  cursor:pointer;
-`;
+      background:#f2e8c9;
+      color:#6b6048;
+      border:0;
+      border-radius:20px;
+      padding:9px 17px;
+      font-size:13px;
+      cursor:pointer;
+      `;
 
       editButton.onclick = async () => {
         const pin = prompt('작성할 때 입력한 4자리 비밀번호를 입력해주세요.');
@@ -347,14 +347,14 @@ async function loadGuestbook() {
       deleteButton.type = 'button';
       deleteButton.textContent = '삭제';
       deleteButton.style.cssText += `
-  background:#f2f0e9;
-  color:#77766c;
-  border:0;
-  border-radius:20px;
-  padding:9px 17px;
-  font-size:13px;
-  cursor:pointer;
-`;
+      background:#f2f0e9;
+      color:#77766c;
+      border:0;
+      border-radius:20px;
+      padding:9px 17px;
+      font-size:13px;
+      cursor:pointer;
+      `;
 
       deleteButton.onclick = async () => {
         if (!confirm('이 메시지를 삭제할까요?')) return;
