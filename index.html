@@ -53,7 +53,7 @@ footer{text-align:center;padding:55px 20px 75px;color:#78866b;font-size:11px;let
 <section>
   <div class="section-label">OUR LITTLE JOURNEY</div>
   <h2>사랑으로 자란 365일</h2>
-  <p class="intro">처음 만난 날부터 첫 번째 생일까지,<br>도우의 작은 순간들을 모았다.</p>
+  <p class="intro">처음 만난 날부터 첫 번째 생일까지,<br>도우의 작은 순간들을 모았습니다.</p>
   <div class="timeline" id="timeline"></div>
 </section>
 
@@ -66,7 +66,7 @@ footer{text-align:center;padding:55px 20px 75px;color:#78866b;font-size:11px;let
     작은 손짓 하나, 웃음 한 번에도<br>
     온 가족의 사랑이 가득 담겼단다.<br><br>
     앞으로도 지금처럼 건강하고 행복하게<br>
-    너만의 속도로 자라나길 바라.<br><br>
+    너답게 자라나길 바라.<br><br>
     너의 첫 번째 생일을 축하해. ♡
   </p>
 </section>
@@ -125,29 +125,33 @@ months.forEach((item,index)=>{
  placeholder.textContent='이곳에 도우의 '+index+'개월 사진을 넣을 예정이에요 ♡';
  gallery.appendChild(placeholder);
 
- let loaded=0;
- let finished=0;
- const total=5;
+ 
+const total=5;
+let loaded=0;
+let finished=0;
 
- for(let i=1;i<=total;i++){
+for(let i=1;i<=total;i++){
   const img=document.createElement('img');
   img.className='photo';
   img.alt='도우 '+index+'개월 사진 '+i;
-  img.loading='lazy';
-  img.src='images/month-'+number+'-'+String(i).padStart(2,'0')+'.jpg';
-  img.style.display='none';
+
   img.onload=()=>{
-   loaded++;
-   img.style.display='block';
-   placeholder.style.display='none';
+    loaded++;
+    placeholder.remove();
   };
+
   img.onerror=()=>{
-   img.remove();
-   finished++;
-   if(finished===total&&loaded===0)placeholder.style.display='block';
+    img.remove();
+    finished++;
+    if(finished===total&&loaded===0){
+      placeholder.style.display='block';
+    }
   };
+
   gallery.appendChild(img);
- }
+  img.src='./images/month-'+number+'-'+String(i).padStart(2,'0')+'.jpg';
+}
+
  month.append(head,gallery);
  timeline.appendChild(month);
 });
