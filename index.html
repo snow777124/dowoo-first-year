@@ -141,15 +141,21 @@ for(let i=1;i<=total;i++){
   };
 
   img.onerror=()=>{
-    img.remove();
-    finished++;
-    if(finished===total&&loaded===0){
-      placeholder.style.display='block';
-    }
-  };
+  if(!triedUpper){
+    triedUpper=true;
+    img.src=photoBase+'.JPG';
+    return;
+  }
+  img.remove();
+  finished++;
+  if(finished===total&&loaded===0)placeholder.style.display='block';
+};
 
   gallery.appendChild(img);
-  img.src='./images/month-'+number+'-'+String(i).padStart(2,'0')+'.jpg';
+  let triedUpper=false;
+const photoBase='images/month-'+number+'-'+String(i).padStart(2,'0');
+
+img.src=photoBase+'.jpg';
 }
 
  month.append(head,gallery);
