@@ -239,6 +239,165 @@ musicButton.addEventListener('click',async()=>{
     <p style="text-align:center; color:#999;">축하 메시지를 불러오는 중...</p>
   </div>
 </section>
-  
+
+<script>
+const GUESTBOOK_API = 'https://ukhjphoquvevunbtubmt.supabase.co/functions/v1/dowoo-guestbook';
+
+const guestForm = document.getElementById('guestForm');
+const guestList = document.getElementById('guestList');
+
+async function guestRequest(data = null) {
+  const options = data
+    ? {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      }
+    : { method: 'GET' };
+
+  const response = await fetch(GUESTBOOK_API, options);
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error || '요청에 실패했어요.');
+  }
+
+  return result;
+}
+
+// 댓글 목록 불러오기
+async function loadGuestbook() {
+  guestList.textContent = '축하 메시지를 불러오는 중이에요...';
+
+  try {
+    const result = await guestRequest();
+    const comments = result.comments || [];
+
+    guestList.replaceChildren();
+
+    if (comments.length === 0) {
+      guestList.textContent = '아직 남겨진 축하 메시지가 없어요.';
+      return;
+    }
+
+    comments.forEach(comment => {
+      const card = document.createElement('div');
+      card.style.cssText =
+        'background:#fffdf8; padding:18px; margin-bottom:14px; border-radius:12px; text-align:left;';
+
+      const heading = document.createElement('strong');
+      heading.textContent = `${comment.relation} · ${comment.name}`;
+
+      const message = document.createElement('p');
+      message.textContent = comment.message;
+      message.style.cssText = 'white-space:pre-wrap; margin:12px 0;';
+
+      const date = document.createElement('small');
+      date.textContent = new Date(comment.created_at).toLocaleDateString('ko-KR');
+      date.style.color = '#999';
+
+      const buttons = document.createElement('div');
+      buttons.style.cssText = 'text-align:right; margin-top:10px;';
+
+      const editButton = document.createElement('button');
+      editButton.type = 'button';
+      editButton.textContent = '수정';
+      editButton.style.marginRight = '8px';
+
+      editButton.onclick = async () => {
+        const pin = prompt('작성할 때 입력한 4자리 비밀번호를 입력해주세요.');
+        if (pin === null) return;
+
+        const newMessage = prompt('축하 메시지를 수정해주세요.', comment.message);
+        if (newMessage === null || !newMessage.trim()) return;
+
+        try {
+          await guestRequest({
+            action: 'update',
+            id: comment.id,
+            pin,
+            message: newMessage.trim()
+          });
+          alert('메시지를 수정했어요!');
+          loadGuestbook();
+        } catch (error) {
+          alert(error.message);
+        }
+      };
+
+      const deleteButton = document.createElement('button');
+      deleteButton.type = 'button';
+      deleteButton.textContent = '삭제';
+
+      deleteButton.onclick = async () => {
+        if (!confirm('이 메시지를 삭제할까요?')) return;
+
+        const pin = prompt('작성할 때 입력한 4자리 비밀번호를 입력해주세요.');
+        if (pin === null) return;
+
+        try {
+          await guestRequest({
+            action: 'delete',
+            id: comment.id,
+            pin
+          });
+          alert('메시지를 삭제했어요.');
+          loadGuestbook();
+        } catch (error) {
+          alert(error.message);
+        }
+      };
+
+      buttons.append(editButton, deleteButton);
+      card.append(heading, message, date, buttons);
+      guestList.appendChild(card);
+    });
+
+  } catch (error) {
+    guestList.textContent = '댓글을 불러오지 못했어요. 잠시 후 다시 시도해주세요.';
+    console.error(error);
+  }
+}
+
+// 새 댓글 등록
+guestForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const relation = document.getElementById('guestRelation').value;
+  const name = document.getElementById('guestName').value.trim();
+  const message = document.getElementById('guestMessage').value.trim();
+  const pin = document.getElementById('guestPin').value.trim();
+
+  if (!/^\d{4}$/.test(pin)) {
+    alert('비밀번호는 숫자 4자리로 입력해주세요.');
+    return;
+  }
+
+  try {
+    const submitButton = guestForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    submitButton.textContent = '등록 중...';
+
+    await guestRequest({ relation, name, message, pin });
+
+    alert('축하 메시지가 등록되었어요! ❤️');
+    guestForm.reset();
+    await loadGuestbook();
+
+    submitButton.disabled = false;
+    submitButton.textContent = '축하 메시지 남기기';
+
+  } catch (error) {
+    alert(error.message);
+    const submitButton = guestForm.querySelector('button[type="submit"]');
+    submitButton.disabled = false;
+    submitButton.textContent = '축하 메시지 남기기';
+  }
+});
+
+// 페이지가 열리면 댓글 목록 표시
+loadGuestbook();
+</script>
+
 </body>
 </html>
