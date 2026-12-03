@@ -247,13 +247,17 @@ const guestForm = document.getElementById('guestForm');
 const guestList = document.getElementById('guestList');
 
 async function guestRequest(data = null) {
-  const options = data
-    ? {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      }
-    : { method: 'GET' };
+  const options = {
+    method: data ? 'POST' : 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': 'sb_publishable_JtfKjp3cCBYVJ96TVyAktQ_UguWetsW'
+    }
+  };
+
+  if (data) {
+    options.body = JSON.stringify(data);
+  }
 
   const response = await fetch(GUESTBOOK_API, options);
   const result = await response.json();
